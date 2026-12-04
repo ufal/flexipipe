@@ -1,3 +1,4 @@
+# Part of flexipipe core: replaced on every update. For local changes write a backend plugin or use configuration; see https://github.com/ufal/flexipipe/blob/main/AGENTS.md
 from __future__ import annotations
 
 from dataclasses import InitVar, dataclass, field

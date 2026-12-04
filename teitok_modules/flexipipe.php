@@ -1,4 +1,5 @@
 <?php
+// Part of flexipipe core: replaced on every update. For local changes write a backend plugin or use configuration; see https://github.com/ufal/flexipipe/blob/main/AGENTS.md
 /**
  * flexipipe in TEITOK (action=flexipipe): the router. Installed into the TEITOK shared project by
  * install-teitok-modules.pl (Sources/ for the .php files, Scripts/ for .js / .css).

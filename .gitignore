@@ -83,3 +83,5 @@ LLM_CONTEXT.md
 /.pytest_out.txt
 # backups flexipipe writes before overwriting a file (backups/<name>-YYYYMMDD.xml, TEITOK convention)
 backups/
+/.cursor/
+/.pytest_cache/

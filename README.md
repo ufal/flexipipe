@@ -2,6 +2,8 @@
 
 flexiPipe is a modular NLP pipeline for Universal Dependencies data: rule-based components, the flexitag tagger, and multiple neural backends (SpaCy, Stanza, Flair, UDPipe, UDMorph, UD-Kanbun, etc.). It ingests raw text, CoNLL-U, and TEITOK XML and exports CoNLL-U, TEITOK, SVG/HTML/LaTeX trees, and more.
 
+**Adapting flexipipe with an AI assistant?** Give it [AGENTS.md](AGENTS.md) first: it says where changes go (backend plugins and configuration, not edits to flexipipe's files) so that they survive updates.
+
 **Full documentation:** see the [wiki/](wiki/) folder — [wiki/README.md](wiki/README.md) is the index; installation, backends, quick start, and reference are in the linked pages.
 
 ---
