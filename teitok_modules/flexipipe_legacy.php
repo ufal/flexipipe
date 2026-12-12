@@ -383,7 +383,8 @@
 						$list[] = [
 							'backend' => 'flexitag',
 							'model'   => (string)$m['folder'],
-							'label'   => 'trained on this corpus, ' . (string)( $m['created'] ?? '' ) . ( !empty($m['in_use']) ? ' (in use)' : '' ),
+							'label'   => 'flexitag / ' . basename((string)$m['folder']) . ', ' . (string)( $m['created'] ?? '' )
+								. ( !empty($m['this_corpus']) ? ', trained on this corpus' : '' ) . ( !empty($m['in_use']) ? ' (in use)' : '' ),
 						];
 					}
 					foreach ( $data['models'] as $e ) {

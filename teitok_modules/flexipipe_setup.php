@@ -104,7 +104,7 @@ function flexipipe_setup_api( $fp_cmd, $api ) {
 				$ml = strtolower( (string)( $m['language'] ?? ( $m['pron']['language'] ?? '' ) ) );
 				if ( $ml !== '' && $ml !== strtolower( $lang ) ) continue;
 				$own[] = array( 'backend' => 'flexitag', 'model' => $m['folder'], 'installed' => true,
-					'label' => 'trained on this corpus, ' . ( $m['created'] ?? '' ) . ( !empty( $m['in_use'] ) ? ' (in use)' : '' ) );
+					'label' => basename( (string)$m['folder'] ) . ', ' . ( $m['created'] ?? '' ) . ( !empty( $m['this_corpus'] ) ? ', trained on this corpus' : '' ) . ( !empty( $m['in_use'] ) ? ' (in use)' : '' ) );
 			}
 			$list = array_merge( $own, $list );
 		}
