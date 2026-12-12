@@ -373,6 +373,19 @@
 				$data = $json ? json_decode(trim($json), true) : null;
 				if ( is_array($data) && isset($data['models']) ) {
 					$list = [];
+					// the models trained on this corpus first (Resources/flexipipe-models/, as the set-up page lists them)
+					$own = shell_exec(escapeshellarg($py) . ' -m flexipipe info corpus-models --corpus . --output-format json 2>/dev/null');
+					$own = $own ? json_decode(trim($own), true) : null;
+					foreach ( (array)( $own['models'] ?? [] ) as $m ) {
+						if ( !is_array($m) || empty($m['folder']) ) continue;
+						$ml = strtolower((string)( $m['language'] ?? '' ));
+						if ( $ml !== '' && $ml !== strtolower($lang) ) continue;
+						$list[] = [
+							'backend' => 'flexitag',
+							'model'   => (string)$m['folder'],
+							'label'   => 'trained on this corpus, ' . (string)( $m['created'] ?? '' ) . ( !empty($m['in_use']) ? ' (in use)' : '' ),
+						];
+					}
 					foreach ( $data['models'] as $e ) {
 						if ( !is_array($e) || empty($e['backend']) || empty($e['model']) ) continue;
 						$list[] = [

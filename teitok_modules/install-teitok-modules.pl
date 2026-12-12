@@ -195,6 +195,24 @@ unless ( $dry ) {
 	rename( $tmp, $manifest ) or die "cannot replace $manifest: $!\n";
 }
 
+# ── the descriptor: what this component is and how to check it (read by flexitools-admin) ──
+# Resources/flexitools/NAME.json of the layer; a repo without a flexitools.json installs without one.
+sub install_descriptor {
+	my ( $from, $name ) = @_;
+	return unless -f $from;
+	my $dir = "$shared/Resources/flexitools";
+	my $to  = "$dir/$name.json";
+	return if sha($to) eq sha($from);
+	print( ( $dry ? "would install" : "installing" ) . " the descriptor $to\n" );
+	return if $dry;
+	unless ( -d $dir ) { make_path($dir) or die "cannot create $dir: $!\n"; chown $uid, $gid, $dir; }
+	my $tmp = "$to.part-$$";
+	copy( $from, $tmp ) or die "cannot write $tmp: $!\n";
+	chmod 0644, $tmp; chown $uid, $gid, $tmp;
+	rename( $tmp, $to ) or die "cannot replace $to: $!\n";
+}
+install_descriptor( "$repo/flexitools.json", 'flexipipe' );
+
 # ── copies elsewhere that win over the shared ones ──────────────────────────
 # A project's own Sources/ or Scripts/ copy is used before the shared one.
 my @shadow;
